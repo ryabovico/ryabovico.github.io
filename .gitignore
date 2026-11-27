@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+# исходники и тяжёлые видео не кладём в репозиторий
+*.blend
+*.blend1
+*.prproj
+*.drp
+*.mov
+*.mxf
+*.braw
+*.r3d
+.claude/

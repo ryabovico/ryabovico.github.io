@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виктор — оператор и монтажёр</title>
+<meta name="description" content="Оператор и монтажёр документального и игрового кино.">
+<meta property="og:title" content="Виктор — оператор и монтажёр">
+<meta property="og:description" content="Оператор и монтажёр документального и игрового кино.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="home" data-page="home">
+<div class="page">
+  <header id="header"></header>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-text">
+        <h1 class="h1" id="name"></h1>
+        <p class="lead" id="tagline"></p>
+      </div>
+      <div class="hero-head">
+        <div class="head-stage" role="img" aria-label="3D-модель головы, её можно покрутить">
+          <div class="head-fallback"></div>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="mono" style="display:flex;align-items:center;gap:8px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg>покрути
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section reel" id="reel">
+      <div class="reel-side">
+        <div class="mono" id="reel-label">ШОУРИЛ</div>
+        <p class="muted" id="reel-text" style="margin:0;font-size:17px;line-height:1.55"></p>
+        <div class="contact-block">
+          <span class="mono">Есть проект? Напишите</span>
+          <a class="email" id="email"></a>
+          <div id="socials" style="margin-top:6px"></div>
+        </div>
+      </div>
+      <div class="reel-player" id="reel-player"></div>
+    </section>
+
+    <section class="wrap section" id="featured">
+      <div class="section-head">
+        <h2 class="h2">Избранное</h2>
+        <a class="mono" href="projects.html">все проекты →</a>
+      </div>
+      <div class="grid" id="featured-grid"></div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+</div>
+<script src="js/head.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = SITE;
+  document.getElementById('name').textContent = S.name;
+  document.getElementById('tagline').textContent = S.tagline;
+  document.getElementById('reel-label').textContent = 'ШОУРИЛ' + (S.showreel.duration ? ' · [' + S.showreel.duration + ']' : '');
+  document.getElementById('reel-text').textContent = S.showreel.text || '';
+  var em = document.getElementById('email'); em.textContent = S.email; em.href = 'mailto:' + S.email;
+  document.getElementById('socials').innerHTML = Site.socialsHTML();
+  Embed.mount(document.getElementById('reel-player'), S.showreel.url, { title: 'Шоурил', label: '00:00:00:00' });
+  var feat = PROJECTS.filter(function (p) { return p.featured; });
+  document.getElementById('featured-grid').innerHTML = (feat.length ? feat : PROJECTS.slice(0, 3)).map(Site.tileHTML).join('');
+  Head.mount(document.querySelector('.head-stage'));
+});
+</script>
+</body>
+</html>

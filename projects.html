@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проекты — Виктор</title>
+<meta name="description" content="Кино, документальное и тревел: съёмка и монтаж.">
+<meta property="og:title" content="Проекты — Виктор">
+<meta property="og:description" content="Кино, документальное и тревел: съёмка и монтаж.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body data-page="projects">
+<div class="page">
+  <header id="header"></header>
+  <main class="wrap section">
+    <div class="section-head">
+      <h1 class="h1">Проекты</h1>
+      <span class="mono" id="count"></span>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Фильтр по виду проектов"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer id="footer"></footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  Site.filters(document, PROJECTS, { bar: '#filters', grid: '#grid', count: '#count' });
+});
+</script>
+</body>
+</html>

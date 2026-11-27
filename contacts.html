@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — Виктор</title>
+<meta name="description" content="Написать оператору и монтажёру: съёмка, монтаж, экспедиции.">
+<meta property="og:title" content="Контакты — Виктор">
+<meta property="og:description" content="Написать оператору и монтажёру: съёмка, монтаж, экспедиции.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body data-page="contacts">
+<div class="page">
+  <header id="header"></header>
+  <main class="wrap section">
+    <div class="contacts">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <h1 class="h1">Контакты</h1>
+        <p class="lead">Расскажите о проекте: что снимаем, где и когда. Отвечаю в течение дня.</p>
+        <a class="email" id="email"></a>
+        <div id="socials"></div>
+        <span class="mono" id="city"></span>
+      </div>
+      <form class="form" id="form" novalidate>
+        <label><span class="mono">Как вас зовут</span><input name="name" autocomplete="name" required></label>
+        <label><span class="mono">Почта или телеграм для ответа</span><input name="contact" required></label>
+        <label><span class="mono">Что нужно</span>
+          <select name="type">
+            <option>Съёмка</option><option>Монтаж</option><option>Съёмка и монтаж</option><option>Другое</option>
+          </select>
+        </label>
+        <label><span class="mono">Сроки и место</span><input name="when" placeholder="например: март, 10 смен, Алтай"></label>
+        <label><span class="mono">О проекте</span><textarea name="message" required></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button class="pill btn-accent" type="submit">Отправить</button>
+        <div class="mono form-note" id="note" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var em = document.getElementById('email'); em.textContent = SITE.email; em.href = 'mailto:' + SITE.email;
+  document.getElementById('socials').innerHTML = Site.socialsHTML();
+  document.getElementById('city').textContent = SITE.city || '';
+  var form = document.getElementById('form'), note = document.getElementById('note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = Array.prototype.find.call(form.elements, function (el) { return el.required && !el.value.trim(); });
+    if (bad) { note.textContent = 'Заполните поле: ' + bad.closest('label').querySelector('.mono').textContent.toLowerCase(); bad.focus(); return; }
+    var d = new FormData(form);
+    if (d.get('_gotcha')) return;
+    if (SITE.formEndpoint) {
+      note.textContent = 'Отправляю…';
+      fetch(SITE.formEndpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw r; form.reset(); note.textContent = 'Спасибо! Письмо ушло, скоро отвечу.'; })
+        .catch(function () { note.textContent = 'Не получилось отправить. Напишите на ' + SITE.email; });
+    } else {
+      var body = 'Имя: ' + d.get('name') + '\nКонтакт: ' + d.get('contact') + '\nЧто нужно: ' + d.get('type') + '\nСроки и место: ' + d.get('when') + '\n\n' + d.get('message');
+      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Проект: ' + d.get('type')) + '&body=' + encodeURIComponent(body);
+      note.textContent = 'Открываю почтовую программу…';
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проект — Виктор</title>
+<meta name="description" content="Проект в портфолио.">
+<meta property="og:title" content="Проект — Виктор">
+<meta property="og:description" content="Проект в портфолио.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body data-page="projects">
+<div class="page">
+  <header id="header"></header>
+  <main class="wrap section" id="project"></main>
+  <footer id="footer"></footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var esc = Site.esc, root = document.getElementById('project');
+  var id = new URLSearchParams(location.search).get('id');
+  var i = PROJECTS.findIndex(function (p) { return p.id === id; });
+  var p = PROJECTS[i];
+  if (!p) {
+    root.innerHTML = '<h1 class="h2">Проект не найден</h1><p class="muted">Возможно, ссылка устарела.</p><a class="pill" href="projects.html">← все проекты</a>';
+    return;
+  }
+  document.title = p.title + ' — ' + SITE.name;
+  var prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  var links = (p.links || []).filter(function (l) { return l[1]; });
+  root.innerHTML =
+    '<div class="crumbs mono"><a href="projects.html">Проекты</a> / ' + esc(Site.KINDS[p.kind] || '') + '</div>' +
+    '<div class="project-head">' +
+      '<h1 class="h1">' + esc(p.title) + '</h1>' +
+      '<div class="mono">' + esc(p.year || '') + ' · ' + esc(p.role || '') + (p.credit ? ' · в титрах' : '') + '</div>' +
+    '</div>' +
+    '<div id="player"></div>' +
+    (p.chapters && p.chapters.length ? '<div class="chapters" aria-label="Главы">' + p.chapters.map(function (c) {
+      return '<button type="button" class="pill" data-t="' + esc(c[0]) + '"><span>' + esc(c[0]) + '</span>' + esc(c[1]) + '</button>';
+    }).join('') + '</div>' : '') +
+    '<div class="project-body">' +
+      '<div>' + (p.text || [p.desc]).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+        (links.length ? '<div class="icons" style="margin-top:24px">' + links.map(function (l) {
+          return '<a class="pill" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>';
+        }).join('') + '</div>' : '') +
+      '</div>' +
+      '<aside class="credits" aria-label="Титры">' + (p.credits || []).map(function (c) {
+        return '<div><span class="mono">' + esc(c[0]) + '</span><span>' + esc(c[1]) + '</span></div>';
+      }).join('') + '</aside>' +
+    '</div>' +
+    ((p.stills || []).length ? '<div class="stills">' + p.stills.map(function (s) {
+      return '<img src="' + esc(s) + '" alt="Кадр из проекта «' + esc(p.title) + '»" loading="lazy">';
+    }).join('') + '</div>' : '') +
+    (PROJECTS.length > 1 ? '<nav class="pager" aria-label="Другие проекты">' +
+      '<a href="project.html?id=' + encodeURIComponent(prev.id) + '"><span class="mono">← предыдущий</span>' + esc(prev.title) + '</a>' +
+      '<a href="project.html?id=' + encodeURIComponent(next.id) + '"><span class="mono">следующий →</span>' + esc(next.title) + '</a>' +
+    '</nav>' : '');
+  var player = document.getElementById('player');
+  Embed.mount(player, p.video, { title: p.title, start: p.start, poster: p.cover });
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-t]');
+    if (b) Embed.seek(player, b.getAttribute('data-t'));
+  });
+});
+</script>
+</body>
+</html>

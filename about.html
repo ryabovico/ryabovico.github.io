@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обо мне — Виктор</title>
+<meta name="description" content="Оператор и монтажёр: опыт, техника, с кем работал.">
+<meta property="og:title" content="Обо мне — Виктор">
+<meta property="og:description" content="Оператор и монтажёр: опыт, техника, с кем работал.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body data-page="about">
+<div class="page">
+  <header id="header"></header>
+  <main class="wrap section">
+    <div class="about">
+      <div class="about-photo" id="photo"><span class="mono">фото на площадке</span></div>
+      <div class="about-text">
+        <h1 class="h1">Обо мне</h1>
+        <div id="bio" style="display:grid;gap:16px"></div>
+        <div class="facts" id="facts"></div>
+        <div style="display:grid;gap:12px">
+          <span class="mono">Работал с</span>
+          <div class="clients" id="clients"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <a class="pill" id="cv" target="_blank" rel="noopener">Резюме (PDF) ↓</a>
+          <a class="pill" href="contacts.html">Написать →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var A = SITE.about, esc = Site.esc;
+  if (A.photo) { var ph = document.getElementById('photo'); ph.style.backgroundImage = 'url("' + A.photo + '")'; ph.innerHTML = ''; }
+  document.getElementById('bio').innerHTML = A.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+  document.getElementById('facts').innerHTML = A.facts.map(function (f) { return '<div><span class="mono">' + esc(f[0]) + '</span><span>' + esc(f[1]) + '</span></div>'; }).join('');
+  document.getElementById('clients').innerHTML = A.clients.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
+  var cv = document.getElementById('cv');
+  if (A.cv) cv.href = A.cv; else cv.remove();
+});
+</script>
+</body>
+</html>
